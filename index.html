@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 STOCK BD</title>
+<style>
+body{margin:0;font-family:Arial;background:#f3f6fa;color:#17304d}
+header{background:#102947;color:white;padding:20px;text-align:center}
+header h1{color:#50d9a0}
+.hero{text-align:center;background:linear-gradient(120deg,#102947,#087df0);color:white;padding:55px 15px}
+button{background:#50d9a0;color:#102947;padding:13px 25px;border:0;border-radius:8px;font-weight:bold}
+.categories{display:flex;gap:12px;padding:20px}
+.categories button{flex:1;background:#173b5e;color:white}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.product{background:white;padding:20px;text-align:center;border-radius:12px}
+.price{color:#087df0;font-weight:bold}
+footer{background:#102947;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header><h1>A1 STOCK BD</h1>Online Shopping Store</header>
+<section class="hero">
+<h2>Welcome to A1 STOCK BD</h2>
+<p>Your Trusted Online Shopping Store</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW</button>
+</section>
+<div class="categories">
+<button onclick="show('Gadgets')">📱 Gadgets</button>
+<button onclick="show('Clothing')">👕 Clothing</button>
+</div>
+<h2 id="shop">Our Products</h2>
+<div class="products" id="products"></div>
+<footer>
+<h2>A1 STOCK BD</h2>
+<p>Thank you for shopping with us!</p>
+</footer>
+<script>
+const data=[
+{name:"Smart Watch",price:1250,cat:"Gadgets",icon:"⌚"},
+{name:"Headphone",price:850,cat:"Gadgets",icon:"🎧"},
+{name:"Bluetooth Speaker",price:950,cat:"Gadgets",icon:"🔊"},
+{name:"Mobile Charger",price:350,cat:"Gadgets",icon:"🔌"},
+{name:"Casual Shirt",price:750,cat:"Clothing",icon:"👔"},
+{name:"T-Shirt",price:450,cat:"Clothing",icon:"👕"},
+{name:"Jeans Pant",price:1100,cat:"Clothing",icon:"👖"},
+{name:"Sneakers",price:1450,cat:"Clothing",icon:"👟"}
+];
+function show(cat="All"){
+document.getElementById("products").innerHTML=data.filter(x=>cat==="All"||x.cat===cat).map(x=>`<div class="product"><div style="font-size:45px">${x.icon}</div><h3>${x.name}</h3><p class="price">৳${x.price}</p><button onclick="alert('অর্ডারের জন্য আমাদের সাথে যোগাযোগ করুন')">Buy Now</button></div>`).join("");
+}
+show();
+</script>
+</body>
+</html>
